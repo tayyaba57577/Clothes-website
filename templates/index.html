@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Velora Clothing</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+
+</head>
+<body class="home-page">
+
+  <!-- HEADER -->
+  <header>
+    <div>
+      <h1>Velora Clothing</h1>
+      <form>
+        <input type="search" placeholder="Search clothes, styles, sizes..." aria-label="Search" />
+        <button type="submit">Search</button>
+      </form>
+      <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('collection') }}">Collection</a>
+        <a href="{{ url_for('faq') }}">FAQs</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('cart') }}" class="cart">Cart</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <img src="{{ url_for('static', filename='assets/pexe.jpg') }}" alt="Banner showing latest collection" class="fade-banner" />
+    <div class="hero-content">
+      <h1>Wear Confidence — Curated styles for every season</h1>
+      <p>Discover hand-picked outfits, premium fabrics, and exclusive drops — made for you.</p>
+      <a href="#collection">Shop The Collection</a>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- COLLECTION SECTION -->
+    <section id="collection">
+      <h2>Our Collection</h2>
+      <p>Browse our featured styles — modern cuts, premium fabrics, and vibrant colors.</p>
+
+      <div class="collection-tabs">
+        <a href="#mens">Mens Collection</a>
+        <a href="#womens">Womens Collection</a>
+        <a href="#kids">Kids Collection</a>
+        <a href="#accessories">Accessories</a>
+      </div>
+
+      <!-- Mens Section -->
+      <h3 id="mens">Mens Collection</h3>
+      <div class="products-grid">
+        
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/cloth1.jpg') }}" alt="Traditional Men's Kurta">
+          <h3>Traditional Men's Kurta</h3>
+          <p class="desc">Ready to wear</p>
+          <p class="price">Rs. 7,200</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/n1.jpg') }}" alt="Traditional Men's Kurta">
+          <h3>Men’s Elegant Casual Outfit</h3>
+          <p class="desc">Ready to wear</p>
+          <p class="price">Rs. 8,450</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/n3.jpg') }}" alt="Men’s Elegant Casual Outfit">
+          <h3>Men’s Elegant Casual Outfit</h3>
+          <p class="desc">Ready to wear</p>
+          <p class="price">Rs. 3,200</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/D.jpg') }}" alt="Traditional Men's Kurta">
+          <h3>Traditional Men's Outfit</h3>
+          <p class="desc">Ready to wear</p>
+          <p class="price">Rs. 2,450</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="view-all">
+        <a href="{{ url_for('products', category_slug='mens') }}" class="cta-btn">View all Products</a>
+      </div>
+
+      <!-- Womens Section -->
+      <h3 id="womens">Womens Collection</h3>
+      <div class="products-grid">
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/pink dress.jpg') }}" alt="Blush Pink Kurti">
+          <h3>Blush Pink Kurti</h3>
+          <p class="desc">Ready to wear</p>
+          <p class="price">Rs. 6,999</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/white.jpg') }}" alt="Ivory White Kaftan">
+          <h3>White Casual Dress</h3>
+          <p class="desc">Ready to wear</p>
+          <p class="price">Rs. 4,940</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/F.jpg') }}" alt="White Lawn Suit">
+          <h3>Casual Outfit</h3>
+          <p class="desc">Ready to wear</p>
+          <p class="price">Rs. 7,880</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/cloth4.jpg') }}" alt="Denim Jumpsuit with Flutter Sleeves">
+          <h3>Blue Casual Outfit</h3>
+          <p class="desc">Ready to wear</p>
+          <p class="price">Rs. 7,200</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="view-all">
+        <a href="{{ url_for('products', category_slug='womens') }}" class="cta-btn">View all Products</a>
+      </div>
+
+      <!-- Kids Section -->
+      <h3 id="kids">Kids Collection</h3>
+      <div class="products-grid">
+      <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/n4.jpg') }}" alt="Kids Casual Outfit">
+          <h3>Little Star Casual Set</h3>
+          <p class="desc">Ready to wear</p>
+          <p class="price">Rs. 2,200</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/B.jpg') }}" alt="Kids Casual Outfit">
+          <h3>Kids Casual Outfit</h3>
+          <p class="desc">Ready to wear</p>
+          <p class="price">Rs. 5,200</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/jennis.jpg') }}" alt=" Kids Casual Outfit">
+          <h3>Kids Casual Outfit</h3>
+          <p class="desc">Ready to wear</p>
+          <p class="price">Rs. 5,200</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/14c.jpg') }}" alt="Kids Casual Outfit">
+          <h3>Mini Trendy Outfit</h3>
+          <p class="desc">Ready to wear</p>
+          <p class="price">Rs. 3,200</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="view-all">
+        <a href="{{ url_for('products', category_slug='kids') }}" class="cta-btn">View all Products</a>
+      </div>
+
+      <!-- Accessories Section -->
+      <h3 id="accessories">Accessories</h3>
+      <div class="products-grid">
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/macpkit.jpg') }}" alt="Makeup Kit">
+          <h3>Everyday Makeup Kit</h3>
+          <p class="desc">Essential shades for daily glam</p>
+          <p class="price">Rs. 3,200</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/lipst.jpg') }}" alt="Lipstick Set">
+          <h3>Velora Matte Lipstick Set</h3>
+          <p class="desc">Long-lasting, soft matte finish</p>
+          <p class="price">Rs. 2,499</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/Perfum.jfif') }}" alt="Perfume">
+          <h3>Signature Perfume</h3>
+          <p class="desc">Fresh floral fragrance</p>
+          <p class="price">Rs. 4,999</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/n bag.jpg') }}" alt="Tote Bag">
+          <h3>Everyday useable Bag</h3>
+          <p class="desc">Spacious & travel friendly</p>
+          <p class="price">Rs. 3,750</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/blck bag.jpg') }}" alt="Crossbody Bag">
+          <h3>Mini Crossbody Bag</h3>
+          <p class="desc">Perfect for on-the-go</p>
+          <p class="price">Rs. 2,950</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/brslt.webp') }}" alt="Bracelet">
+          <h3>Elegant Bracelet</h3>
+          <p class="desc">Delicate gold-tone chain</p>
+          <p class="price">Rs. 1,850</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/wedd.jpg') }}" alt="Ring">
+          <h3>Classic wedding Rings</h3>
+          <p class="desc">Minimal adjustable band</p>
+          <p class="price">Rs. 1,250</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/snkrs.webp') }}" alt="Sneakers">
+          <h3>Everyday Sneakers</h3>
+          <p class="desc">Comfortable casual shoes</p>
+          <p class="price">Rs. 5,500</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="view-all">
+        <a href="{{ url_for('products', category_slug='accessories') }}" class="cta-btn">View all Products</a>
+      </div>
+    </section>
+
+    <!-- LIMITED TIME OFFERS -->
+    <section class="limited-offers">
+      <h2>Limited Time Offers</h2>
+      <p>Sale up to 30% on our most loved styles. Grab your favorites before they’re gone!</p>
+
+      <div class="products-grid">
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/pink dress.jpg') }}" alt="Blush Pink Kurti">
+          <h3>Blush Pink Kurti</h3>
+          <p class="desc">Now 30% OFF • Limited stock</p>
+          <p class="price">Rs. 4,899</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/cloth1.jpg') }}" alt="Traditional Men's Kurta">
+          <h3>Traditional Men's Kurta</h3>
+          <p class="desc">Special price for this week</p>
+          <p class="price">Rs. 5,915</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/snkrs.webp') }}" alt="Everyday Sneakers">
+          <h3>Classic wedding Rings</h3>
+          <p class="desc">Comfort with 20% OFF</p>
+          <p class="price">Rs. 4,400</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="{{ url_for('static', filename='assets/wedd.jpg') }}" alt="Ivory White Kaftan">
+          <h3>Classic wedding Rings</h3>
+          <p class="desc">Elegant look, limited offer</p>
+          <p class="price">Rs. 3,458</p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>Velora Clothing</h3>
+        <p>Velora Clothing blends timeless style with modern elegance.  
+        Crafted for comfort, designed for confidence, delivered worldwide.</p>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>📧 support@VeloraClothing.com</p>
+        <p>📞 +92 300 1234567</p>
+        <p>📍 Headquarters: Sahiwal, Pakistan</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="{{ url_for('index') }}">Home</a></li>
+          <li><a href="{{ url_for('about') }}">About Us</a></li>
+          <li><a href="{{ url_for('collection') }}">Collection</a></li>
+          <li><a href="{{ url_for('faq') }}">FAQs</a></li>
+          <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <p>
+          <a href="#">Facebook</a><br>
+          <a href="#">Instagram</a><br>
+          <a href="#">Twitter</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <br>
+      <p>© 2025 Velora Clothing. All Rights Reserved.</p>
+    </div>
+  </footer>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

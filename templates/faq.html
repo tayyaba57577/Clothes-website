@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ - Velora Clothing</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body class="faq-page">
+
+  <!-- HEADER -->
+  <header>
+    <div>
+      <h1>Velora Clothing</h1>
+      <form>
+        <input type="search" placeholder="Search clothes, styles, sizes..." aria-label="Search" />
+        <button type="submit">Search</button>
+      </form>
+      <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('collection') }}">Collection</a>
+        <a href="{{ url_for('faq') }}">FAQ</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('cart') }}" class="cart">Cart</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container faq-section" style="padding: 40px 20px; max-width: 800px; margin: 0 auto;" aria-label="Frequently Asked Questions">
+      <h2 style="text-align: center; margin-bottom: 30px;">Frequently Asked Questions</h2>
+      <div class="faq-accordion">
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            What is your delivery time?
+          </button>
+          <div class="faq-answer" role="region">
+            <div class="faq-answer-inner">
+              Delivery usually takes 3-5 working days within Pakistan and 7-12 working days for international orders.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            Do you offer exchanges or returns?
+          </button>
+          <div class="faq-answer" role="region">
+            <div class="faq-answer-inner">
+              Yes. We offer exchanges and returns within 7 days of delivery (items must be unused, with tags, and in original packaging).
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            How do I choose the right size?
+          </button>
+          <div class="faq-answer" role="region">
+            <div class="faq-answer-inner">
+              Please check the size guide on product pages. If you're unsure, message us with your measurements and we’ll help you pick the best fit.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            Can I cancel or change my order after placing it?
+          </button>
+          <div class="faq-answer" role="region">
+            <div class="faq-answer-inner">
+              If your order hasn’t been dispatched yet, we can help update or cancel it. Contact us as soon as possible with your order details.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            What payment methods do you accept?
+          </button>
+          <div class="faq-answer" role="region">
+            <div class="faq-answer-inner">
+              We accept Cash on Delivery (where available), bank transfer, and online payment options depending on your location.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            How can I track my order?
+          </button>
+          <div class="faq-answer" role="region">
+            <div class="faq-answer-inner">
+              Once your order ships, you’ll receive a tracking number via email/WhatsApp. You can also contact support to get an update anytime.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (Same as Index) -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>Velora Clothing</h3>
+        <p>Velora Clothing blends timeless style with modern elegance.  
+        Crafted for comfort, designed for confidence, delivered worldwide.</p>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>📧 support@VeloraClothing.com</p>
+        <p>📞 +92 300 1234567</p>
+        <p>📍 Headquarters: Sahiwal, Pakistan</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="{{ url_for('index') }}">Home</a></li>
+          <li><a href="{{ url_for('about') }}">About Us</a></li>
+          <li><a href="{{ url_for('collection') }}">Collection</a></li>
+          <li><a href="{{ url_for('faq') }}">FAQs</a></li>
+          <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <p>
+          <a href="#">Facebook</a><br>
+          <a href="#">Instagram</a><br>
+          <a href="#">Twitter</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <br>
+      <p>© 2025 Velora Clothing. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

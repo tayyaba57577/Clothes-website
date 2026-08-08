@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Velora Clothing</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body class="products-page">
+
+  <header>
+    <div>
+      <h1>Velora Clothing</h1>
+      <form>
+        <input type="search" placeholder="Search clothes, styles, sizes..." aria-label="Search" />
+        <button type="submit">Search</button>
+      </form>
+      <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('collection') }}">Collection</a>
+        <a href="{{ url_for('faq') }}">FAQ</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('cart') }}" class="cart">Cart</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>{{ title }}</h2>
+
+      {% for section in sections %}
+      <div class="product-section">
+        <h3 class="section-title">{{ section.name }}</h3>
+        <div class="products-grid">
+          {% for p in section.products %}
+          <div class="product-card">
+            <img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.name }}" loading="lazy" />
+            <h3>{{ p.name }}</h3>
+            <p class="desc">{{ p.desc }}</p>
+            <p class="price">Rs. {{ "{:,.0f}".format(p.price|int) }}</p>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+
+      <div class="view-all">
+        <a href="{{ url_for('collection') }}#{{ category }}" class="cta-btn">Back to Collection</a>
+      </div>
+    </section>
+
+    <section class="category-blurb">
+      <h2>{{ blurb_title }}</h2>
+      <p>{{ blurb }}</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>Velora Clothing</h3>
+        <p>Velora Clothing blends timeless style with modern elegance.  
+        Crafted for comfort, designed for confidence, delivered worldwide.</p>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>support@VeloraClothing.com</p>
+        <p>+92 300 1234567</p>
+        <p>Headquarters: Sahiwal, Pakistan</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="{{ url_for('index') }}">Home</a></li>
+          <li><a href="{{ url_for('about') }}">About Us</a></li>
+          <li><a href="{{ url_for('collection') }}">Collection</a></li>
+          <li><a href="{{ url_for('faq') }}">FAQ</a></li>
+          <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <p>
+          <a href="#">Facebook</a><br>
+          <a href="#">Instagram</a><br>
+          <a href="#">Twitter</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <br>
+      <p>&copy; 2025 Velora Clothing. All Rights Reserved.</p>
+    </div>
+  </footer>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

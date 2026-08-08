@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Velora Clothing - Cart</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body class="cart-page">
+  <!-- ===== Header ===== -->
+  <header>
+    <div class="header-container">
+      <h1 class="logo">Velora Clothing</h1>
+      <form class="search-bar">
+        <input type="search" placeholder="Search clothes, styles, sizes..." aria-label="Search" />
+        <button type="submit">Search</button>
+      </form>
+      <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('collection') }}">Collection</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('cart') }}" class="cart">Cart</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Main ===== -->
+  <main>
+    <h2>Your Cart</h2>
+    <p>Review your items before checkout.</p>
+
+    <!-- Cart Items -->
+    <section class="cart-items">
+      {% if cart_items and cart_items|length %}
+        {% for key, item in cart_items %}
+          <article>
+            {% if item.image %}
+              <img src="{{ item.image }}" alt="{{ item.name }}">
+            {% else %}
+              <img src="{{ url_for('static', filename='assets/cloth1.jpg') }}" alt="{{ item.name }}">
+            {% endif %}
+
+            <div>
+              <h3>{{ item.name }}</h3>
+              <p class="price">Price: PKR {{ "{:,.0f}".format(item.price|int) }}</p>
+              <label>Qty:
+                <input type="number" value="{{ item.qty }}" min="1" data-key="{{ key }}">
+              </label>
+            </div>
+          </article>
+        {% endfor %}
+      {% else %}
+        <p>Your cart is empty. Go back to Home or Collection and add items.</p>
+      {% endif %}
+    </section>
+
+    <!-- Order Summary -->
+    <aside class="order-summary">
+      <h3>Order Summary</h3>
+      <p>Subtotal: PKR {{ "{:,.0f}".format(subtotal|int) }}</p>
+      <p>Shipping: PKR {{ "{:,.0f}".format(shipping|int) }}</p>
+      <p><strong>Total: PKR {{ "{:,.0f}".format(total|int) }}</strong></p>
+
+      <form>
+        <label>Full Name
+          <input type="text" name="full_name" required>
+        </label>
+        <label>Phone
+          <input type="tel" name="phone" required>
+        </label>
+        <label>Delivery Address
+          <input type="text" name="address" required>
+        </label>
+      </form>
+
+      <button type="button">Proceed to Checkout</button>
+    </aside>
+  </main>
+
+  <section class="trust-info" aria-label="Trust Information">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-title">Free Shipping Above Rs. 3000</div>
+      </div>
+
+      <div class="trust-item">
+        <div class="trust-title">Delivery in 3-5 Working Days</div>
+      </div>
+
+      <div class="trust-item">
+        <div class="trust-title">14 Days Easy Return & Exchange</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>Velora Clothing</h3>
+        <p>Velora Clothing blends timeless style with modern elegance.  
+        Crafted for comfort, designed for confidence, delivered worldwide.</p>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p> support@VeloraClothing.com</p>
+        <p> +92 300 1234567</p>
+        <p> Headquarters: Sahiwal, Pakistan</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="{{ url_for('index') }}">Home</a></li>
+          <li><a href="{{ url_for('about') }}">About Us</a></li>
+          <li><a href="{{ url_for('collection') }}">Collection</a></li>
+          <li><a href="{{ url_for('contact') }}">FAQs</a></li>
+          <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <p>
+          <a href="#">Facebook</a><br>
+          <a href="#">Instagram</a><br>
+          <a href="#">Twitter</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Velora Clothing. All Rights Reserved.</p>
+    </div>
+  </footer>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
